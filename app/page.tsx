@@ -71,7 +71,8 @@ export default function Home() {
   return (
     <div>
       {/* HERO WITH BACKGROUND IMAGE */}
-      <section className="relative overflow-hidden min-h-[650px] flex items-center">
+      {/* FIXED: Changed min-h-[650px] to min-h-[500px] on mobile */}
+      <section className="relative overflow-hidden min-h-[500px] sm:min-h-[650px] flex items-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={COLLEGE_IMAGE}
@@ -85,22 +86,22 @@ export default function Home() {
 
         <div className="grid-bg absolute inset-0 opacity-20" />
 
-        <div className="relative max-w-7xl mx-auto px-6 py-24 md:py-32 w-full">
+        <div className="relative max-w-7xl mx-auto px-6 py-16 sm:py-24 md:py-32 w-full">
           <div className="max-w-3xl">
-            <div className="inline-flex flex-wrap items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur text-xs text-white mb-6 fade-in">
+            <div className="inline-flex flex-wrap items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur text-[10px] sm:text-xs text-white mb-6 fade-in">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-glow" />
               <span className="font-semibold">{COLLEGE_NAME}</span>
               <span className="text-white/40">·</span>
               <span className="text-violet-300 font-medium">{DEPARTMENT_NAME}</span>
             </div>
 
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.05] mb-6 fade-in text-white">
-              The marketplace for
-              <br />
+            {/* FIXED: text-4xl on mobile, text-5xl on tablet, text-7xl on desktop. Removed <br /> */}
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight leading-[1.1] sm:leading-[1.05] mb-6 fade-in text-white">
+              The marketplace for{' '}
               <span className="gradient-text">engineering minds.</span>
             </h1>
 
-            <p className="text-lg text-slate-200 max-w-xl mb-10 fade-in leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-200 max-w-xl mb-8 sm:mb-10 fade-in leading-relaxed">
               Buy and sell calculators, drafting kits, textbooks, and lab gear —
               with verified students on your campus.
             </p>
@@ -121,24 +122,24 @@ export default function Home() {
               </a>
             </div>
 
-            <div className="grid grid-cols-3 gap-6 mt-16 max-w-lg fade-in">
+            <div className="grid grid-cols-3 gap-4 sm:gap-6 mt-12 sm:mt-16 max-w-lg fade-in">
               <div>
-                <div className="text-3xl font-bold gradient-text">
+                <div className="text-2xl sm:text-3xl font-bold gradient-text">
                   {listings.length}+
                 </div>
-                <div className="text-xs text-slate-300 mt-1 uppercase tracking-wider">
+                <div className="text-[10px] sm:text-xs text-slate-300 mt-1 uppercase tracking-wider">
                   Listings
                 </div>
               </div>
               <div>
-                <div className="text-3xl font-bold gradient-text">100%</div>
-                <div className="text-xs text-slate-300 mt-1 uppercase tracking-wider">
+                <div className="text-2xl sm:text-3xl font-bold gradient-text">100%</div>
+                <div className="text-[10px] sm:text-xs text-slate-300 mt-1 uppercase tracking-wider">
                   Verified
                 </div>
               </div>
               <div>
-                <div className="text-3xl font-bold gradient-text">Free</div>
-                <div className="text-xs text-slate-300 mt-1 uppercase tracking-wider">
+                <div className="text-2xl sm:text-3xl font-bold gradient-text">Free</div>
+                <div className="text-[10px] sm:text-xs text-slate-300 mt-1 uppercase tracking-wider">
                   Forever
                 </div>
               </div>
@@ -148,7 +149,7 @@ export default function Home() {
       </section>
 
       {/* LISTINGS */}
-      <section id="listings" className="max-w-7xl mx-auto px-6 py-16">
+      <section id="listings" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
         {/* Search bar */}
         <div className="relative mb-6">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -171,7 +172,7 @@ export default function Home() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search calculators, textbooks, tools..."
-            className="w-full bg-white/[0.04] border border-white/10 rounded-xl pl-12 pr-12 py-4 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500/50 focus:bg-white/[0.07] transition"
+            className="w-full bg-white/[0.04] border border-white/10 rounded-xl pl-12 pr-12 py-3.5 sm:py-4 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500/50 focus:bg-white/[0.07] transition"
           />
           {search && (
             <button
@@ -189,13 +190,13 @@ export default function Home() {
             <button
               key={cat.value}
               onClick={() => setCategory(cat.value)}
-              className={`group flex items-center gap-2 px-4 py-2 rounded-xl border text-sm font-medium transition-all ${
+              className={`group flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl border text-xs sm:text-sm font-medium transition-all ${
                 category === cat.value
                   ? 'bg-white/15 border-violet-500/40 text-white shadow-lg shadow-violet-500/10'
                   : 'bg-white/[0.03] border-white/10 text-slate-300 hover:text-white hover:bg-white/10'
               }`}
             >
-              <span className="text-base">{cat.icon}</span>
+              <span className="text-sm sm:text-base">{cat.icon}</span>
               {cat.label}
             </button>
           ))}
@@ -228,7 +229,7 @@ export default function Home() {
 
         {/* Listings */}
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {[1, 2, 3].map((i) => (
               <div key={i} className="glass rounded-2xl overflow-hidden animate-pulse">
                 <div className="h-56 bg-white/5" />
@@ -265,7 +266,7 @@ export default function Home() {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {listings.map((listing, i) => (
               <Link
                 key={listing.id}
@@ -273,7 +274,7 @@ export default function Home() {
                 className="group glass rounded-2xl overflow-hidden hover:border-violet-500/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-violet-500/10 fade-in"
                 style={{ animationDelay: `${i * 50}ms` }}
               >
-                <div className="relative h-56 bg-slate-900 overflow-hidden">
+                <div className="relative h-48 sm:h-56 bg-slate-900 overflow-hidden">
                   {listing.image_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -288,17 +289,17 @@ export default function Home() {
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition" />
                   <div className="absolute top-3 left-3">
-                    <span className="text-xs uppercase tracking-wider text-white font-semibold bg-black/50 backdrop-blur px-2 py-1 rounded-md border border-white/10">
+                    <span className="text-[10px] sm:text-xs uppercase tracking-wider text-white font-semibold bg-black/50 backdrop-blur px-2 py-1 rounded-md border border-white/10">
                       {listing.category}
                     </span>
                   </div>
                 </div>
-                <div className="p-5">
-                  <h2 className="font-semibold text-lg text-white line-clamp-1 mb-2 group-hover:text-violet-300 transition">
+                <div className="p-4 sm:p-5">
+                  <h2 className="font-semibold text-base sm:text-lg text-white line-clamp-1 mb-2 group-hover:text-violet-300 transition">
                     {listing.title}
                   </h2>
                   <div className="flex items-center justify-between">
-                    <p className="text-2xl font-bold text-white">
+                    <p className="text-xl sm:text-2xl font-bold text-white">
                       ₹{listing.price.toLocaleString('en-IN')}
                     </p>
                     <span className="text-xs text-slate-500 group-hover:text-violet-400 transition">
