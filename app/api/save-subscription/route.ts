@@ -11,16 +11,14 @@ export async function POST(req: Request) {
 
     const { error } = await supabase
       .from('push_subscriptions')
-      .upsert(
-        {
-          endpoint: subscription.endpoint,
-          p256dh: subscription.keys.p256dh,
-          auth: subscription.keys.auth,
-        },
-        { onConflict: 'endpoint' }
-      )
+      .insert({
+        endpoint: subscription.endpoint,
+        p256dh: subscription.keys.p256dh,
+        auth: subscription.keys.auth,
+      })
 
-    if (error) {
+    // 23505 = unique violation，说明该 endpoint 已存在，视为成功
+    if (error && error.code !== '23505') {
       return NextResponse.json({ success: false, error: error.message }, { status: 500 })
     }
 
