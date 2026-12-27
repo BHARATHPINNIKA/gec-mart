@@ -10,6 +10,13 @@ export const metadata: Metadata = {
   title: 'GEC Mart — Engineering Tools Marketplace',
   description:
     'Buy and sell calculators, drafting kits, textbooks, and lab gear with verified students on your campus.',
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    title: 'GEC Mart',
+    statusBarStyle: 'black-translucent',
+  },
+  themeColor: '#8b5cf6',
 }
 
 export default function RootLayout({

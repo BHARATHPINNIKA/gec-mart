@@ -128,7 +128,8 @@ export default function Navbar() {
                   >
                     {email[0].toUpperCase()}
                   </div>
-                  <span className="text-xs text-slate-400 max-w-[100px] truncate">
+                  {/* FIXED: Changed max-w to be smaller on mobile */}
+                  <span className="text-xs text-slate-400 max-w-[60px] sm:max-w-[100px] truncate">
                     {email.split('@')[0]}
                   </span>
                 </div>
