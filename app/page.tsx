@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 import Link from 'next/link'
+import { subscribeToPush } from '@/lib/push'
 
 type Listing = {
   id: string
@@ -40,6 +41,16 @@ export default function Home() {
   const [category, setCategory] = useState('all')
   const [search, setSearch] = useState('')
   const [loading, setLoading] = useState(true)
+  const [notifStatus, setNotifStatus] = useState<'idle' | 'granted' | 'denied'>('idle')
+
+  async function handleEnableNotifications() {
+    const sub = await subscribeToPush()
+    if (sub) {
+      setNotifStatus('granted')
+    } else {
+      setNotifStatus('denied')
+    }
+  }
 
   useEffect(() => {
     async function fetchListings() {
@@ -119,6 +130,12 @@ export default function Home() {
               >
                 Browse Listings
               </a>
+              <button
+                onClick={handleEnableNotifications}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium border border-violet-500/40 text-violet-200 backdrop-blur hover:bg-violet-500/10 transition"
+              >
+                🔔 {notifStatus === 'granted' ? 'Notifications Enabled' : 'Enable Notifications'}
+              </button>
             </div>
 
             <div className="grid grid-cols-3 gap-6 mt-16 max-w-lg fade-in">
