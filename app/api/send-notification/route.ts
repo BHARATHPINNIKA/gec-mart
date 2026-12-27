@@ -17,9 +17,14 @@ export async function POST(req: Request) {
       url: body.url || '/',
     })
 
-    const { data: subs, error } = await supabase
-      .from('push_subscriptions')
-      .select('*')
+    let query = supabase.from('push_subscriptions').select('*')
+
+    // If toEmail is provided, only notify that specific user
+    if (body.toEmail) {
+      query = query.eq('user_email', body.toEmail)
+    }
+
+    const { data: subs, error } = await query
 
     if (error) {
       return NextResponse.json({ success: false, error: error.message }, { status: 500 })

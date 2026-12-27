@@ -40,8 +40,6 @@ export default function Chat({ listingId, sellerId, sellerEmail }: ChatProps) {
     const role = currentUser.id === sellerId ? 'seller' : 'buyer'
     setMyRole(role)
 
-    // For buyers: buyer_id = their own id
-    // For sellers: they see ALL messages for this listing where buyer_id exists
     async function loadMessages() {
       let query = supabase
         .from('messages')
@@ -101,7 +99,6 @@ export default function Chat({ listingId, sellerId, sellerEmail }: ChatProps) {
     setInput('')
 
     // Buyer: buyer_id = me. Seller: buyer_id = the other person in the conversation
-    // For simplicity, we set buyer_id = me if I'm a buyer, else leave existing logic
     const buyerId = myRole === 'buyer' ? currentUser.id : undefined
 
     await supabase.from('messages').insert({
@@ -111,6 +108,20 @@ export default function Chat({ listingId, sellerId, sellerEmail }: ChatProps) {
       sender_email: currentUser.email,
       content,
     })
+
+    // Notify the seller when a buyer sends a message
+    if (myRole === 'buyer' && sellerEmail && sellerEmail !== currentUser.email) {
+      fetch('/api/send-notification', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: 'New message on GEC Mart',
+          body: content.slice(0, 80),
+          url: `/chat/${listingId}/${currentUser.id}`,
+          toEmail: sellerEmail,
+        }),
+      })
+    }
   }
 
   if (!currentUser) {

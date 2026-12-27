@@ -135,6 +135,27 @@ export default function ConversationPage() {
       sender_email: currentUser.email,
       content,
     })
+
+    // Notify the listing owner about the new message
+    const { data: listingData } = await supabase
+      .from('listings')
+      .select('seller_email')
+      .eq('id', listingId)
+      .single()
+
+    // Only notify if the sender is NOT the seller
+    if (listingData?.seller_email && listingData.seller_email !== currentUser.email) {
+      fetch('/api/send-notification', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: 'New message on GEC Mart',
+          body: content.slice(0, 80),
+          url: `/chat/${listingId}/${buyerId}`,
+          toEmail: listingData.seller_email,
+        }),
+      })
+    }
   }
 
   if (loading) {
